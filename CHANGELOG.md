@@ -1,12 +1,24 @@
 # Historial de cambios
 
-## Sin publicar
+## 2.1.1 - 2026-12-11
 
-- **Distribucion**: el proyecto se puede instalar con `pipx install imagenes`
+### Fallos corregidos
+
+- **Un JPEG en CMYK no salia en GIF** (`image has wrong mode`). Ahora se pasa
+  a RGB antes de guardar. Pasaba tambien con Pillow 12.
+
+### Distribucion
+
+- El proyecto se puede instalar con `pipx install imagenes`
   (`pyproject.toml`) y cada etiqueta `vX.Y.Z` publica una Release de GitHub con
   el `imagenes.exe` de Windows ya compilado y los paquetes para PyPI.
-- Integracion continua: las pruebas corren en Linux y Windows con Python
-  3.10-3.13.
+- Compatible con Python 3.14 y Pillow 13 (probado). Integracion continua en
+  Linux y Windows con Python 3.10-3.14.
+- Licencia declarada como expresion SPDX (`license = "MIT"`); hace falta
+  setuptools 77 o posterior para construir.
+- Workflows con las versiones actuales de las Actions (checkout v7,
+  setup-python v7, upload-artifact v7, download-artifact v8,
+  action-gh-release v3).
 - README en ingles y espanol.
 
 ## 2.1.0 - 2026-08-31

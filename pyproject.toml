@@ -1,15 +1,17 @@
 [build-system]
-requires = ["setuptools>=68"]
+# 77 es la primera que entiende license = "MIT" (expresion SPDX, PEP 639).
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "imagenes"
 # Mantener sincronizado con imagenes/__init__.py (__version__).
-version = "2.1.0"
+version = "2.1.1"
 description = "Terminal image converter: batch WEBP/AVIF/JPG/PNG/GIF/TIFF/BMP, presets, watch mode, reads iPhone HEIC/HEIF"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Salva Borrego", email = "salvaborrego06@gmail.com" }]
 keywords = [
     "image", "converter", "webp", "avif", "heic", "heif", "cli",
@@ -19,13 +21,13 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Multimedia :: Graphics :: Graphics Conversion",
     "Natural Language :: Spanish",
 ]

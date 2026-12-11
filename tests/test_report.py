@@ -60,6 +60,7 @@ def test_csv_lleva_marca_de_tiempo_y_no_pisa_al_anterior(tmp_path):
     p1 = report.write_csv(rows, out)
     assert os.path.basename(p1).startswith("reporte-")
     assert os.path.exists(p1)
-    contenido = open(p1, encoding="utf-8-sig").read()
+    with open(p1, encoding="utf-8-sig") as f:
+        contenido = f.read()
     assert "ahorro_pct" in contenido
     assert ";" in contenido      # Excel en espanol abre bien el punto y coma

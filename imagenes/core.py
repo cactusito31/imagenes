@@ -353,6 +353,10 @@ def prepare_for_format(img: Image.Image, fmt: str) -> Image.Image:
             return bg
         return img if img.mode == "RGB" else img.convert("RGB")
     if fmt == "gif":
+        # GIF no sabe guardar CMYK (ni YCbCr/LAB/HSV): Pillow lanza
+        # "image has wrong mode". Se pasa a RGB y Pillow ya hace la paleta.
+        if img.mode in ("CMYK", "YCbCr", "LAB", "HSV"):
+            return img.convert("RGB")
         return img
     if img.mode == "P":
         return img.convert("RGBA")

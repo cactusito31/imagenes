@@ -87,6 +87,20 @@ def test_no_confunde_carpeta_parecida_a_la_de_salida(tmp_path):
     assert "ya_convertida.jpg" not in encontrados
 
 
+def test_jpeg_cmyk_sale_en_todos_los_formatos(tmp_path):
+    """Un JPEG en CMYK (tipico de imprenta) fallaba al pasarlo a GIF."""
+    base = str(tmp_path)
+    hacer_imagen(os.path.join(base, "imprenta.jpg"), mode="CMYK", color=(0, 80, 160, 20))
+
+    formatos = ["webp", "avif", "jpg", "png", "gif", "tiff", "bmp"]
+    cfg = Config(input_path=base, formats=formatos, sizes={"original": (0, 0)})
+    out, results = convertir(cfg)
+
+    assert sum(r.errors for r in results) == 0
+    for fmt in formatos:
+        assert os.path.exists(os.path.join(out, "imprenta." + fmt)), fmt
+
+
 def test_no_recursivo_ignora_subcarpetas(tmp_path):
     base = str(tmp_path)
     hacer_imagen(os.path.join(base, "raiz.jpg"))
